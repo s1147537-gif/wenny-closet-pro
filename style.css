@@ -1,0 +1,147 @@
+/* --- 全局和布局 --- */
+body { 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+    background-color: #f4f4f9;
+    color: #333;
+    padding: 20px;
+    margin: 0;
+}
+h1, h2 { text-align: center; color: #444; }
+.instructions { color: #666; text-align: center; margin-bottom: 30px; }
+
+.main-container { 
+    display: flex; 
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px; 
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+#editor-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* --- 左侧控制面板 --- */
+.controls { 
+    width: 320px; 
+    padding: 20px; 
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    order: 1;
+}
+.control-section { margin-bottom: 25px; }
+.tip { font-size: 13px; color: #888; background-color: #f9f9f9; padding: 8px; border: 1px solid #eee; border-radius: 4px; }
+input, button { width: 100%; padding: 12px; margin-top: 10px; box-sizing: border-box; border-radius: 4px; border: 1px solid #ccc; font-size: 14px; }
+button { background-color: #007bff; color: white; border: none; cursor: pointer; font-weight: bold; transition: background-color 0.2s; }
+button:hover { background-color: #0056b3; }
+
+/* --- 当前衣橱 & 操作按钮 --- */
+.outfit-details { margin-top: 20px; }
+.item-detail { margin-bottom: 12px; font-size: 14px; }
+.item-detail a { color: #007bff; text-decoration: none; font-weight: 500; }
+.item-detail a:hover { text-decoration: underline; }
+.total-price { margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee; font-size: 18px; font-weight: bold; color: #dc3545; }
+
+.actions-section { margin-top: 25px; }
+#save-outfit-btn { background-color: #28a745; }
+#save-outfit-btn:hover { background-color: #218838; }
+#clear-canvas-btn { background-color: #6c757d; }
+#clear-canvas-btn:hover { background-color: #5a6268; }
+.share-btn { background-color: #ff4757; }
+.share-btn:hover { background-color: #e04050; }
+
+/* --- 中间画布 --- */
+.canvas-area {
+    width: 500px;
+    height: 700px;
+    border: 2px dashed #ccc;
+    position: relative;
+    overflow: hidden;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    order: 2;
+}
+.item { position: absolute; border: 2px dashed transparent; touch-action: none; box-sizing: border-box; cursor: grab; }
+.item:hover { border-color: #00aaff; }
+.item:active { cursor: grabbing; }
+.item img { width: 100%; height: 100%; pointer-events: none; }
+#top-container { z-index: 20; }
+#pants-container { z-index: 10; }
+
+/* --- 已保存搭配面板 (样式更新) --- */
+.saved-outfits-panel {
+    width: 320px;
+    max-height: 700px; 
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    order: 3;
+    overflow-y: auto;
+}
+.saved-outfits-panel h2 { margin-top: 0; }
+#saved-outfits-list { list-style: none; padding: 0; margin: 0; }
+#saved-outfits-list li {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+.outfit-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ddd;
+}
+.outfit-info { font-weight: bold; color: #333; }
+.outfit-price { color: #dc3545; font-size: 14px; font-weight: bold; white-space: nowrap; margin-left: 10px; }
+.outfit-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+.item-detail-saved {
+    font-size: 14px;
+}
+.item-detail-saved a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+.item-detail-saved a:hover {
+    text-decoration: underline;
+}
+.outfit-actions { margin-top: auto; }
+.outfit-actions button { padding: 6px 10px; font-size: 12px; width: auto; margin-right: 10px; }
+.load-btn { background-color: #17a2b8; }
+.load-btn:hover { background-color: #138496; }
+.delete-btn { background-color: #dc3545; }
+.delete-btn:hover { background-color: #c82333; }
+
+/* --- 分享弹窗样式 --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background-color: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 500px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.modal-content h3 { margin-top: 0; }
+.modal-content textarea { width: 100%; height: 100px; margin: 15px 0; padding: 10px; font-family: monospace; resize: none; }
+#copy-link-btn { background-color: #28a745; margin-right: 10px; }
+
+/* --- 访客模式样式 --- */
+body.viewer-mode #editor-panel { display: none; }
+body.viewer-mode .main-container { justify-content: center; }
+body.viewer-mode .saved-outfits-panel { width: 100%; max-width: 450px; height: auto; max-height: calc(100vh - 150px); }
+body.viewer-mode .outfit-actions { display: none; }

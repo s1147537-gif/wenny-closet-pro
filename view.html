@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wenny的搭配分享</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <h1>Wenny的搭配分享</h1>
+        <div class="main-container viewer-mode">
+            <div class="saved-outfits-panel">
+                <h2 id="saved-outfits-title">搭配列表</h2>
+                <ul id="saved-outfits-list"><li>正在加载中...</li></ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedOutfitsList = document.getElementById('saved-outfits-list');
+            const urlParams = new URLSearchParams(window.location.search);
+            const shareId = urlParams.get('id');
+
+            if (!shareId) {
+                savedOutfitsList.innerHTML = '<li>无效的分享链接。</li>';
+                return;
+            }
+
+            fetch(`/api/share/${shareId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        savedOutfitsList.innerHTML = `<li>加载失败: ${data.error}</li>`;
+                        return;
+                    }
+                    renderSavedOutfits(data.outfits);
+                })
+                .catch(error => {
+                    console.error('获取分享数据失败:', error);
+                    savedOutfitsList.innerHTML = '<li>加载分享时发生网络错误。</li>';
+                });
+
+            function renderSavedOutfits(savedOutfits) {
+                savedOutfitsList.innerHTML = '';
+                if (!savedOutfits || savedOutfits.length === 0) {
+                    savedOutfitsList.innerHTML = '<li>这个分享是空的。</li>';
+                    return;
+                }
+                savedOutfits.forEach((outfit, index) => {
+                    let topDetailHtml = '';
+                    if (outfit.top) {
+                        const linkHTML = outfit.top.productLink ? `<a href="${outfit.top.productLink}" target="_blank">商品链接</a>` : `<span>无链接</span>`;
+                        topDetailHtml = `<div class="item-detail-saved"><strong>上衣:</strong> ${linkHTML} - ¥${outfit.top.price.toFixed(2)}</div>`;
+                    }
+                    let pantsDetailHtml = '';
+                    if (outfit.pants) {
+                        const linkHTML = outfit.pants.productLink ? `<a href="${outfit.pants.productLink}" target="_blank">商品链接</a>` : `<span>无链接</span>`;
+                        pantsDetailHtml = `<div class="item-detail-saved"><strong>裤子:</strong> ${linkHTML} - ¥${outfit.pants.price.toFixed(2)}</div>`;
+                    }
+                    const total = (outfit.top?.price || 0) + (outfit.pants?.price || 0);
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <div class="outfit-summary">
+                            <span class="outfit-info">搭配 ${index + 1}</span>
+                            <span class="outfit-price">¥${total.toFixed(2)}</span>
+                        </div>
+                        <div class="outfit-breakdown">${topDetailHtml || ''}${pantsDetailHtml || ''}</div>
+                    `;
+                    savedOutfitsList.appendChild(li);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

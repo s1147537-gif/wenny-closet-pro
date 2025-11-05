@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wenny的电子试衣间 - 编辑器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <h1>Wenny的电子试衣间</h1>
+        <p class="instructions">添加服装，自由搭配，然后生成分享链接给朋友看吧！</p>
+        <div class="main-container">
+            <div id="editor-panel">
+                <div class="controls">
+                    <h2>搭配控制台</h2>
+                    <div class="control-section">
+                        <h3>1. 添加服装</h3>
+                        <p class="tip">方式一：粘贴图片地址</p>
+                        <input type="text" id="image-url" placeholder="在此粘贴图片地址 (URL)">
+                        <hr class="divider">
+                        <p class="tip">方式二：直接上传图片</p>
+                        <input type="file" id="image-upload" accept="image/*">
+                        <hr class="divider">
+                        <input type="text" id="product-link" placeholder="在此粘贴商品链接 (URL)">
+                        <input type="number" id="product-price" placeholder="在此输入价格 (例如: 199)">
+                        <button id="add-top-btn">添加为上衣</button>
+                        <button id="add-pants-btn">添加为裤子</button>
+                    </div>
+                    <hr>
+                    <div class="outfit-details">
+                        <h3>当前衣橱</h3>
+                        <div id="top-details" class="item-detail"><strong>上衣:</strong> <span>暂无</span></div>
+                        <div id="pants-details" class="item-detail"><strong>裤子:</strong> <span>暂无</span></div>
+                        <div class="total-price"><strong>总价:</strong> <span id="total-price">¥ 0.00</span></div>
+                    </div>
+                    <div class="actions-section">
+                        <button id="save-outfit-btn">保存当前搭配</button>
+                        <button id="clear-canvas-btn">清空当前画布</button>
+                        <button id="generate-share-link-btn" class="share-btn">分享我的所有搭配</button>
+                    </div>
+                </div>
+                <div class="canvas-area" id="canvas">
+                    <div id="top-container" class="item"></div>
+                    <div id="pants-container" class="item"></div>
+                </div>
+            </div>
+            <div class="saved-outfits-panel">
+                <h2 id="saved-outfits-title">我的搭配</h2>
+                <ul id="saved-outfits-list"></ul>
+            </div>
+        </div>
+    </div>
+    <div id="share-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3>分享链接已生成</h3>
+            <p>复制下面的链接，或用手机扫描二维码分享！</p>
+            <textarea id="share-link-textarea" readonly></textarea>
+            <div id="qrcode-container"></div>
+            <button id="copy-link-btn">一键复制</button>
+            <button id="close-modal-btn">关闭</button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
